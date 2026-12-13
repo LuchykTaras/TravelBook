@@ -1,8 +1,8 @@
-bin/ 
-obj/ 
-.vs/ 
-*.user 
 bin/
 obj/
 .vs/
 *.user
+*.db-wal
+*.db-shm
+travelbook-api.db
+*.log
