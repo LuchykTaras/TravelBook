@@ -6,3 +6,4 @@ obj/
 *.db-shm
 travelbook-api.db
 *.log
+TravelBook/Tools/ffmpeg/*.exe

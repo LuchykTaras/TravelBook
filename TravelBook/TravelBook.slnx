@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../TravelBook.Api/TravelBook.Api.csproj" Id="19ef8194-b703-4fa7-b4c9-598f8fce144f" />
+  <Project Path="TravelBook.csproj" />
+</Solution>

@@ -1,0 +1,66 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UseWPF>true</UseWPF>
+	</PropertyGroup>
+
+
+	<ItemGroup>
+		<None Include="data\*.json" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
+
+
+	<ItemGroup>
+	<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.10" />
+
+	<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.10">
+		<PrivateAssets>all</PrivateAssets>
+		<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+	</PackageReference>
+
+	<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.10">
+		<PrivateAssets>all</PrivateAssets>
+		<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+	</PackageReference>
+
+		<PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.53.3" />
+
+		<PackageReference Include="Magick.NET-Q8-AnyCPU" Version="14.17.2" />
+		
+</ItemGroup>
+
+
+	<ItemGroup>
+	  <Page Include="App.xaml" />
+	</ItemGroup>
+
+
+	<ItemGroup>
+	  <None Update="travelbook.db">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </None>
+	</ItemGroup>
+
+
+	<ItemGroup>
+	<FfmpegFiles Include="Tools\ffmpeg\ffmpeg.exe" />
+	<FfmpegFiles Include="Tools\ffmpeg\ffprobe.exe" />
+</ItemGroup>
+
+<Target Name="CopyFfmpegTools" AfterTargets="Build">
+
+	<MakeDir
+		Directories="$(OutDir)Tools\ffmpeg" />
+
+	<Copy
+		SourceFiles="@(FfmpegFiles)"
+		DestinationFolder="$(OutDir)Tools\ffmpeg"
+		SkipUnchangedFiles="true" />
+
+</Target>
+
+</Project>
