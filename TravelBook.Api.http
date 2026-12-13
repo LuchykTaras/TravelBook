@@ -1,17 +1,120 @@
 @TravelBook_Api_HostAddress = https://localhost:7090
+@AccessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1laWRlbnRpZmllciI6IjkzZTQyZDYxLTU4M2UtNDEwZi04OGFmLWM3NDJiMWRlYmYzOCIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL2VtYWlsYWRkcmVzcyI6InRhcmFzLmx1Y2h5a0BiZXN0LWV1Lm9yZyIsInN1YiI6IjkzZTQyZDYxLTU4M2UtNDEwZi04OGFmLWM3NDJiMWRlYmYzOCIsImVtYWlsIjoidGFyYXMubHVjaHlrQGJlc3QtZXUub3JnIiwianRpIjoiMDU3MTBiZWUtMTk1Yi00ZWMzLWI5M2ItODIwZmZjYmI5YjVkIiwibmJmIjoxNzk1MDMyODAxLCJleHAiOjE3OTUwMzM3MDEsImlzcyI6IlRyYXZlbEJvb2suQXBpIiwiYXVkIjoiVHJhdmVsQm9vay5XcGYifQ.S7ITtVXUvcJDL0atzjEvhsa21J8NlQMobvDVuNQuxCU
+@RefreshToken = E0331AD459BC1384405F7631A71B03EE1F974B9162D6DB150384C437B44EE887E6D5D495934E1F4A3FE5732782A739F5B279E899F9129814B38A5D2A107807DA
 
-### Перевірка API
+
+### TEST 1 — HEALTH CHECK
 
 GET {{TravelBook_Api_HostAddress}}/api/health
 Accept: application/json
 
-###
 
-### Надіслати OTP на BEST email
+### TEST 2 — НАДІСЛАТИ OTP
 
 POST {{TravelBook_Api_HostAddress}}/api/auth/request-code
 Content-Type: application/json
 
 {
   "email": "taras.luchyk@best-eu.org"
+}
+
+
+### TEST 3 - ПЕРЕВІРИТИ OTP + СТВОРИТИ REFRESH SESSION
+
+POST {{TravelBook_Api_HostAddress}}/api/auth/verify-code
+Content-Type: application/json
+
+{
+  "email": "taras.luchyk@best-eu.org",
+  "code": "229411",
+  "deviceName": "Taras-PC"
+}
+
+
+### TEST 4 — ПОВТОРНО ПЕРЕВІРИТИ ТОЙ САМИЙ OTP
+
+POST {{TravelBook_Api_HostAddress}}/api/auth/verify-code
+Content-Type: application/json
+
+{
+  "email": "taras.luchyk@best-eu.org",
+  "code": "229411"
+}
+
+### TEST 5 - JWT / AUTHORIZE
+
+GET {{TravelBook_Api_HostAddress}}/api/auth/me
+Accept: application/json
+Authorization: Bearer {{AccessToken}}
+
+
+### TEST 6 - JWT БЕЗ TOKEN
+
+GET {{TravelBook_Api_HostAddress}}/api/auth/me
+Accept: application/json
+
+  ### TEST 7 - REFRESH ACCESS TOKEN
+
+POST {{TravelBook_Api_HostAddress}}/api/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{RefreshToken}}"
+}
+
+
+### TEST 8 - LOGOUT / REVOKE SESSION
+
+POST {{TravelBook_Api_HostAddress}}/api/auth/logout
+Content-Type: application/json
+
+{
+  "refreshToken": "{{RefreshToken}}"
+}
+
+
+### TEST 9 - REFRESH ПІСЛЯ LOGOUT
+
+POST {{TravelBook_Api_HostAddress}}/api/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{RefreshToken}}"
+}
+
+
+### TEST 10 - ПОВТОРНИЙ LOGOUT
+
+POST {{TravelBook_Api_HostAddress}}/api/auth/logout
+Content-Type: application/json
+
+{
+  "refreshToken": "{{RefreshToken}}"
+}
+
+### TEST 11 - PROTECTED TRADITIONS
+
+GET {{TravelBook_Api_HostAddress}}/api/traditions
+Accept: application/json
+Authorization: Bearer {{AccessToken}}
+
+
+### TEST 12 - TRADITIONS WITHOUT JWT
+
+GET {{TravelBook_Api_HostAddress}}/api/traditions
+Accept: application/json
+
+### TEST 13 - CREATE PROTECTED TRADITION
+
+POST {{TravelBook_Api_HostAddress}}/api/traditions
+Content-Type: application/json
+Authorization: Bearer {{AccessToken}}
+
+{
+  "title": "Тестова серверна традиція",
+  "description": "Перша традиція, створена через захищений API.",
+  "country": "Україна",
+  "cityOrVillage": "Вінниця",
+  "category": "Загальна",
+  "imageUrl": null
 }
