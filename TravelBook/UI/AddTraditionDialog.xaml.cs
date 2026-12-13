@@ -4,6 +4,7 @@ using System;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Threading.Tasks;
 using System.Windows.Media.Imaging;
 using TravelBook.Logic;
 using TravelBook.Models;
@@ -14,6 +15,9 @@ namespace TravelBook.UI
     public partial class AddTraditionDialog : Window
     {
         private readonly TraditionService _traditionService;
+
+        private readonly TraditionsApiService
+            _traditionsApiService = new();
 
         /*
          * Тут зберігаються ТІЛЬКИ нові файли,
@@ -338,6 +342,22 @@ namespace TravelBook.UI
                     "Збереження...";
 
 
+                /*
+                 * НОВІ традиції спочатку створюємо на сервері.
+                 * Якщо сервер відмовив — локально не зберігаємо.
+                 */
+                if (_editingTradition == null)
+                {
+                    var createdOnServer =
+                        await CreateOnServerAsync();
+
+                    if (!createdOnServer)
+                    {
+                        return;
+                    }
+                }
+
+
                 // =============================================
                 // IMAGE
                 // =============================================
@@ -483,6 +503,84 @@ namespace TravelBook.UI
                         "Зберегти";
                 }
             }
+        }
+
+
+        // =====================================================
+        // CREATE ON SERVER (крок 7.5)
+        // =====================================================
+
+        private async Task<bool> CreateOnServerAsync()
+        {
+            if (!App.AuthSession.IsAuthenticated
+                || App.AuthSession.AccessTokenExpiresAtUtc
+                    <= DateTime.UtcNow.AddSeconds(30))
+            {
+                MessageBox.Show(
+                    "Сесія авторизації закінчилась."
+                    + Environment.NewLine
+                    + Environment.NewLine
+                    + "Закрийте це вікно й відкрийте «Традиції» ще раз.",
+                    "TravelBook",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
+                return false;
+            }
+
+            string category =
+                (CmbCategory.SelectedItem as ComboBoxItem)
+                ?.Content?.ToString()
+                ?? "Загальна";
+
+            var payload = new CreateTraditionRequest
+            {
+                Title = TxtTitle.Text.Trim(),
+                Description = TxtDescription.Text.Trim(),
+                Country = TxtCountry.Text.Trim(),
+                CityOrVillage =
+                    string.IsNullOrWhiteSpace(
+                        TxtCityOrVillage.Text)
+                        ? null
+                        : TxtCityOrVillage.Text.Trim(),
+                Category = category,
+                ImageUrl = null   // фото — крок 8
+            };
+
+            var result =
+                await _traditionsApiService
+                    .CreateTraditionAsync(
+                        App.AuthSession.AccessToken,
+                        payload);
+
+            if (result.IsSuccess)
+            {
+                System.Diagnostics.Debug.WriteLine(
+                    "TravelBook API: tradition created, server id = "
+                    + result.Tradition?.Id);
+
+                return true;
+            }
+
+            if (result.StatusCode ==
+                System.Net.HttpStatusCode.Unauthorized)
+            {
+                App.AuthSession.Clear();
+            }
+
+            MessageBox.Show(
+                "Не вдалося створити традицію на сервері."
+                + Environment.NewLine
+                + Environment.NewLine
+                + result.ErrorMessage
+                + Environment.NewLine
+                + Environment.NewLine
+                + "Локально нічого не збережено.",
+                "TravelBook",
+                MessageBoxButton.OK,
+                MessageBoxImage.Warning);
+
+            return false;
         }
 
 
