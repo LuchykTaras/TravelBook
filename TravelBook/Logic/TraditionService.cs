@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using TravelBook.DataTraditions;
@@ -67,6 +67,7 @@ namespace TravelBook.Logic
                     item.Category = tradition.Category;
                     item.Description = tradition.Description;
                     item.ImagePath = tradition.ImagePath; // Оновлює шлях до фото
+                    item.VideoPath = tradition.VideoPath;
 
                     db.SaveChanges();
                 }

@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
@@ -8,8 +8,7 @@ namespace TravelBook.Services
 {
     public sealed class TraditionsApiService
     {
-        private const string ApiBaseUrl =
-            "https://localhost:7090";
+        private static readonly string ApiBaseUrl = ApiEndpoint.BaseAddress.AbsoluteUri;
 
 
         private readonly HttpClient _httpClient;

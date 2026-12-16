@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
@@ -19,14 +19,14 @@ namespace TravelBook.Services
          * тільки цю адресу на production HTTPS URL.
          */
         private static readonly Uri ApiBaseAddress =
-            new("https://localhost:7090/");
+            ApiEndpoint.BaseAddress;
 
 
         private static readonly HttpClient HttpClient =
             new()
             {
                 BaseAddress = ApiBaseAddress,
-                Timeout = TimeSpan.FromSeconds(30)
+                Timeout = TimeSpan.FromSeconds(90)
             };
 
 

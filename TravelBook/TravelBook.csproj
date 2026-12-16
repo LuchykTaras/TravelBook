@@ -10,7 +10,7 @@
 
 
 	<ItemGroup>
-		<None Include="data\*.json" CopyToOutputDirectory="PreserveNewest" />
+		<None Update="data\*.json" CopyToOutputDirectory="PreserveNewest" />
 	</ItemGroup>
 
 
@@ -35,7 +35,7 @@
 
 
 	<ItemGroup>
-	  <Page Include="App.xaml" />
+	  
 	</ItemGroup>
 
 
@@ -47,8 +47,8 @@
 
 
 	<ItemGroup>
-	<FfmpegFiles Include="Tools\ffmpeg\ffmpeg.exe" />
-	<FfmpegFiles Include="Tools\ffmpeg\ffprobe.exe" />
+	<FfmpegFiles Include="Tools\ffmpeg\ffmpeg.exe" Condition="Exists('Tools\ffmpeg\ffmpeg.exe')" />
+	<FfmpegFiles Include="Tools\ffmpeg\ffprobe.exe" Condition="Exists('Tools\ffmpeg\ffprobe.exe')" />
 </ItemGroup>
 
 <Target Name="CopyFfmpegTools" AfterTargets="Build">
@@ -62,5 +62,22 @@
 		SkipUnchangedFiles="true" />
 
 </Target>
+
+<ItemGroup>
+    <None Remove="@(FfmpegFiles)" />
+    <Content Include="@(FfmpegFiles)" CopyToPublishDirectory="PreserveNewest" />
+</ItemGroup>
+	<ItemGroup>
+	  <None Update="api-url.txt">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	    <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+	  </None>
+	</ItemGroup>
+	
+<ItemGroup>
+  <None Update="Tools\ffmpeg\*.exe">
+    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+  </None>
+</ItemGroup>
 
 </Project>

@@ -1,4 +1,4 @@
-﻿<Page x:Class="TravelBook.UI.TraditionsPage"
+<Page x:Class="TravelBook.UI.TraditionsPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:local="clr-namespace:TravelBook.UI"
@@ -122,8 +122,12 @@
                 </Grid>
             </Border>
 
-            <Button Grid.Column="1" Content="+ Додати традицію"
-                    Style="{StaticResource PrimaryButton}" Click="BtnAddTradition_Click"/>
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button Content="Обмін даними" Margin="0,0,8,0"
+                        Style="{StaticResource PrimaryButton}" Click="BtnSharePackage_Click"/>
+                <Button Content="+ Додати традицію"
+                        Style="{StaticResource PrimaryButton}" Click="BtnAddTradition_Click"/>
+            </StackPanel>
         </Grid>
 
         <!-- Список традицій -->

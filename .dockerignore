@@ -1,0 +1,14 @@
+.git
+.vs
+**/bin
+**/obj
+**/*.db
+**/*.db-wal
+**/*.db-shm
+**/*.db-journal
+**/session.dat
+TravelBook/
+PortablePackage.Tests/
+_backup_*/
+*.zip
+*.rar
